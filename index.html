@@ -37,13 +37,17 @@ function calc(dobStr,now){
  const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
  if(nb<t0)nb=new Date(now.getFullYear()+1,dob.getMonth(),dob.getDate());
  const left=Math.round((nb-t0)/864e5);
- return {y,m,d,days,hours:ms/36e5,mins:ms/6e4,beats:ms/6e4*75,breaths:ms/6e4*16,sleepYears:(days*8/24)/365.25,left,nextAge:nb.getFullYear()-dob.getFullYear(),dow:DAYS[dob.getDay()],nbDow:DAYS[nb.getDay()],weeks:Math.floor(days/7),moons:Math.floor(days/29.53)}
+ const retire=new Date(dob.getFullYear()+60,dob.getMonth(),dob.getDate());
+ const retireDays=Math.round((retire-t0)/864e5);
+ const nextK=Math.ceil((days+1)/10000)*10000;
+ const bilDays=Math.round((new Date(dob.getTime()+1e9*1000)-t0)/864e5);
+ return {y,m,d,days,hours:ms/36e5,mins:ms/6e4,beats:ms/6e4*75,breaths:ms/6e4*16,sleepYears:(days*8/24)/365.25,left,nextAge:nb.getFullYear()-dob.getFullYear(),dow:DAYS[dob.getDay()],nbDow:DAYS[nb.getDay()],weeks:Math.floor(days/7),moons:Math.floor(days/29.53),retireDays,nextK,nextKLeft:nextK-days,bilDays}
 }
 function show(r,name){
  $("out").classList.remove("hide");
  $("hero").textContent=(name?name+"، ":"")+"عمرك "+r.y+" سنة";
  $("hs").textContent="و "+r.m+" شهر و "+r.d+" يوم";
- const rows=[["عشت كام يوم",nf(r.days)+" يوم"],["كام أسبوع",nf(r.weeks)+" أسبوع"],["كام ساعة",nf(r.hours)+" ساعة"],["كام دقيقة",nf(r.mins)+" دقيقة"],["نبضات قلبك (تقريبًا)",nf(r.beats)],["أنفاسك (تقريبًا)",nf(r.breaths)],["نمت حوالي",r.sleepYears.toFixed(1).replace(".","٫")+" سنة"],["شفت القمر بدر",nf(r.moons)+" مرة"],["اتولدت يوم",r.dow],["فاضل على عيد ميلادك",r.left===0?"النهاردة! كل سنة وأنت طيب 🎉":nf(r.left)+" يوم (يوم "+r.nbDow+"، هتبقى "+r.nextAge+")"]];
+ const rows=[["عشت كام يوم",nf(r.days)+" يوم"],["كام أسبوع",nf(r.weeks)+" أسبوع"],["كام ساعة",nf(r.hours)+" ساعة"],["كام دقيقة",nf(r.mins)+" دقيقة"],["نبضات قلبك (تقريبًا)",nf(r.beats)],["أنفاسك (تقريبًا)",nf(r.breaths)],["نمت حوالي",r.sleepYears.toFixed(1).replace(".","٫")+" سنة"],["شفت القمر بدر",nf(r.moons)+" مرة"],["يومك الـ"+nf(r.nextK),"بعد "+nf(r.nextKLeft)+" يوم"],["مليار ثانية من عمرك",r.bilDays>0?"بعد "+nf(r.bilDays)+" يوم":"عدت من "+nf(-r.bilDays)+" يوم 🎉"],["التقاعد (٦٠ سنة)",r.retireDays>0?"بعد "+nf(r.retireDays)+" يوم":"عدى من "+nf(-r.retireDays)+" يوم"],["اتولدت يوم",r.dow],["فاضل على عيد ميلادك",r.left===0?"النهاردة! كل سنة وأنت طيب 🎉":nf(r.left)+" يوم (يوم "+r.nbDow+"، هتبقى "+r.nextAge+")"]];
  $("rows").innerHTML=rows.map(x=>'<div class="row"><span>'+x[0]+"</span><b>"+x[1]+"</b></div>").join("");
  window.__txt=(name?name+": ":"")+"عمري "+r.y+" سنة، عشت "+nf(r.days)+" يوم وقلبي نبض "+nf(r.beats)+" نبضة 😮 احسب عمرك: "+location.href.split("#")[0];
 }
