@@ -15,7 +15,9 @@ input{font-family:inherit;font-size:17px;width:100%;background:#0b0818;border:1p
 .hide{display:none}.msg{text-align:center;color:#a9a0d4;font-size:13px;min-height:18px;margin-top:6px}
 </style><link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
-</head><body><div class="app">
+<style>/* simfix-2026-12-06 tap targets: min touch size 44x44px (simulation #5) */
+button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]{min-height:44px;min-width:44px}
+</style></head><body><div class="app">
 <h1>🎂 عمرك بالتفصيل</h1><div class="sub">اكتب تاريخ ميلادك وشوف أرقام مش متخيلها</div>
 <div class="card"><label>تاريخ ميلادك</label><input type="date" id="dob">
 <div style="display:flex;gap:8px"><input id="nm" placeholder="اسمك (اختياري)"></div>
