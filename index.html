@@ -1,93 +1,223 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>عمرك بالتفصيل - عشت كام يوم؟</title>
-<meta name="description" content="اكتب تاريخ ميلادك واعرف عمرك بالأيام والساعات، عدد نبضات قلبك، يوم ميلادك، وفاضل كام يوم على عيد ميلادك.">
-<style>
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#1b1340,#0e0a22);color:#f4f1ff;font-family:Tahoma,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center}
-.app{width:100%;max-width:520px;padding:16px}h1{text-align:center;color:#ffd166;font-size:25px;margin:8px 0 2px}.sub{text-align:center;color:#a9a0d4;font-size:13px;margin-bottom:14px}
-.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px;margin-bottom:12px}
-input{font-family:inherit;font-size:17px;width:100%;background:#0b0818;border:1px solid #4a3d8f;color:#fff;border-radius:10px;padding:11px;margin-bottom:10px}
-.btn{font-family:inherit;font-size:16px;width:100%;background:#ffd166;color:#241a00;border:0;border-radius:11px;padding:12px;font-weight:bold;cursor:pointer;margin-top:6px}
-.btn.g{background:#352b6b;color:#fff}
-.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.15);font-size:15px;gap:10px}.row b{color:#ffd166;text-align:left}
-.hero{text-align:center;font-size:30px;font-weight:bold;color:#ffd166;margin:4px 0 2px}.hs{text-align:center;color:#a9a0d4;font-size:13px;margin-bottom:8px}
-.hide{display:none}.msg{text-align:center;color:#a9a0d4;font-size:13px;min-height:18px;margin-top:6px}
-</style><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1b1340">
+<meta name="description" content="اكتب تاريخ ميلادك واعرف عمرك بالأيام والساعات بالثانية، عدد نبضات قلبك، تاريخ ميلادك بالهجري، محطاتك الجاية، وكارت صورة تشاركه.">
+<link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
-<style>/* simfix-2026-12-06 tap targets: min touch size 44x44px (simulation #5) */
-button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]{min-height:44px;min-width:44px}
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#1b1340,#0e0a22 60%,#0a0718);color:#f4f1ff;font-family:Tahoma,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;-webkit-text-size-adjust:100%}
+.app{width:100%;max-width:520px;padding:16px 14px 28px}
+h1{text-align:center;color:#ffd166;font-size:25px;margin:8px 0 2px}
+.sub{text-align:center;color:#a9a0d4;font-size:13px;margin-bottom:14px;line-height:1.6}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 8px;color:#ffd166;font-weight:bold}
+label{font-size:14px;color:#c8c1ea;display:block;margin-bottom:6px}
+input{font-family:inherit;font-size:17px;width:100%;background:#0b0818;border:1px solid #4a3d8f;color:#fff;border-radius:10px;padding:11px;margin-bottom:10px}
+input[type=date]{min-height:48px}
+.btn{font-family:inherit;font-size:16px;width:100%;background:#ffd166;color:#241a00;border:0;border-radius:11px;padding:13px;font-weight:bold;cursor:pointer;margin-top:6px;min-height:48px}
+.btn.g{background:#352b6b;color:#fff;font-weight:normal}
+.btn:active{transform:scale(.99)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.15);font-size:15px;line-height:1.5}
+.row:last-child{border-bottom:0}
+.row b{color:#ffd166;text-align:left;white-space:nowrap}
+.hero{text-align:center;font-size:28px;font-weight:bold;color:#ffd166;margin:6px 0 2px;line-height:1.35}
+.hs{text-align:center;color:#a9a0d4;font-size:14px;margin-bottom:4px}
+.lbl{text-align:center;font-size:13px;color:#a9a0d4;margin-bottom:8px}
+.livegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.livegrid div{background:#0b0818;border:1px solid #3a2f75;border-radius:12px;padding:8px 2px;text-align:center}
+.livegrid b{display:block;font-size:19px;color:#7ef0c0;font-variant-numeric:tabular-nums;line-height:1.3}
+.livegrid span{font-size:11px;color:#a9a0d4}
+.ms{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.15);font-size:14px}
+.ms:last-child{border-bottom:0}
+.ms .t{color:#d7d1f5}
+.ms .v{color:#7ef0c0;font-weight:bold;white-space:nowrap}
+.ms .v small{display:block;color:#a9a0d4;font-weight:normal;font-size:11px;text-align:left}
+.hide{display:none!important}
+.msg{text-align:center;color:#ffb4b4;font-size:13px;min-height:18px;margin-top:6px}
+.data .rowb{display:flex;gap:8px}
+.data .rowb>*{flex:1;font-family:inherit;font-size:14px;background:#352b6b;color:#fff;border:0;border-radius:10px;padding:12px 6px;text-align:center;cursor:pointer;min-height:46px;display:flex;align-items:center;justify-content:center}
+.data small{display:block;color:#a9a0d4;font-size:12px;margin-top:8px;line-height:1.6;text-align:center}
+footer{text-align:center;color:#6f679c;font-size:12px;margin-top:6px}
+button:focus-visible,input:focus-visible,label:focus-visible{outline:2px solid #ffd166;outline-offset:2px}
 </style></head><body><div class="app">
 <h1>🎂 عمرك بالتفصيل</h1><div class="sub">اكتب تاريخ ميلادك وشوف أرقام مش متخيلها</div>
-<div class="card"><label>تاريخ ميلادك</label><input type="date" id="dob">
-<div style="display:flex;gap:8px"><input id="nm" placeholder="اسمك (اختياري)"></div>
-<button class="btn" id="go">احسب</button></div>
-<div id="out" class="card hide"><div class="hero" id="hero"></div><div class="hs" id="hs"></div><div id="rows"></div>
-<button class="btn" id="copy">انسخ النتيجة وشاركها</button><button class="btn g" id="link">انسخ لينك النتيجة</button><div class="msg" id="msg"></div></div>
-</div>
+<div class="card"><label for="dob">تاريخ ميلادك</label>
+<input type="date" id="dob" max="2026-12-31">
+<input id="nm" placeholder="اسمك (اختياري)" autocomplete="off">
+<button class="btn" id="go">احسب</button><div class="msg" id="msg" role="status"></div></div>
+<div id="out" class="hide">
+<div class="card"><div class="lbl">عمرك دلوقتي بالثانية (بيتحدّث لوحده)</div>
+<div class="livegrid"><div><b id="lv-d">0</b><span>يوم</span></div><div><b id="lv-h">0</b><span>ساعة</span></div><div><b id="lv-m">0</b><span>دقيقة</span></div><div><b id="lv-s">0</b><span>ثانية</span></div></div>
+<div class="hero" id="hero"></div><div class="hs" id="hs"></div></div>
+<div class="card"><h2>أرقام عن عمرك</h2><div id="rows"></div></div>
+<div class="card"><h2>محطات جاية</h2><div id="ms"></div></div>
+<div class="card"><h2>شارك</h2>
+<button class="btn" id="cardimg">حمّل كارت صورة</button>
+<button class="btn g" id="copy">انسخ النتيجة كنص</button>
+<button class="btn g" id="share">شارك التطبيق</button>
+<button class="btn g" id="link">انسخ لينك نتيجتك</button></div>
+<div class="card data"><h2>نسخة احتياطية</h2>
+<div class="rowb"><button id="exp">تصدير</button><label for="imp">استيراد</label><button id="reset">امسح</button></div>
+<input type="file" id="imp" accept=".json" class="hide">
+<small>تاريخ ميلادك بيتحفظ على جهازك بس. مفيش حاجة بتترفع لأي سيرفر.</small></div>
+<footer>عمرك بالتفصيل · مجاني · شغال بدون إنترنت بعد التحميل</footer>
+</div></div>
 <script>
 const $=id=>document.getElementById(id);
 const DAYS=["الأحد","الاتنين","التلات","الأربع","الخميس","الجمعة","السبت"];
 const nf=n=>Math.round(n).toLocaleString("ar-EG");
-function calc(dobStr,now){
- const dob=new Date(dobStr+"T00:00:00");if(isNaN(dob)||dob>now)return null;
- let y=now.getFullYear()-dob.getFullYear(),m=now.getMonth()-dob.getMonth(),d=now.getDate()-dob.getDate();
- if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
- if(m<0){y--;m+=12}
- const ms=now-dob,days=Math.floor(ms/864e5);
- let nb=new Date(now.getFullYear(),dob.getMonth(),dob.getDate());
- const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
- if(nb<t0)nb=new Date(now.getFullYear()+1,dob.getMonth(),dob.getDate());
- const left=Math.round((nb-t0)/864e5);
- const retire=new Date(dob.getFullYear()+60,dob.getMonth(),dob.getDate());
- const retireDays=Math.round((retire-t0)/864e5);
- const nextK=Math.ceil((days+1)/10000)*10000;
- const bilDays=Math.round((new Date(dob.getTime()+1e9*1000)-t0)/864e5);
- return {y,m,d,days,hours:ms/36e5,mins:ms/6e4,beats:ms/6e4*75,breaths:ms/6e4*16,sleepYears:(days*8/24)/365.25,left,nextAge:nb.getFullYear()-dob.getFullYear(),dow:DAYS[dob.getDay()],nbDow:DAYS[nb.getDay()],weeks:Math.floor(days/7),moons:Math.floor(days/29.53),retireDays,nextK,nextKLeft:nextK-days,bilDays}
+let cur=null,timer=null,lastText="";
+
+function parseDob(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return null;const d=new Date(v+"T00:00:00");return isNaN(d)?null:d}
+
+function hijri(d){try{return new Intl.DateTimeFormat("ar-EG-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(d)}catch(e){try{return new Intl.DateTimeFormat("ar-EG",{day:"numeric",month:"long",year:"numeric"}).format(d)}catch(_){return""}}}
+
+function compute(dob,now){
+  const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  let y=now.getFullYear()-dob.getFullYear(),m=now.getMonth()-dob.getMonth(),d=now.getDate()-dob.getDate();
+  if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
+  if(m<0){y--;m+=12}
+  const ms=now-dob,days=Math.floor(ms/864e5);
+  let nb=new Date(now.getFullYear(),dob.getMonth(),dob.getDate());
+  if(nb<t0)nb=new Date(now.getFullYear()+1,dob.getMonth(),dob.getDate());
+  const left=Math.round((nb-t0)/864e5);
+  const retire=new Date(dob.getFullYear()+60,dob.getMonth(),dob.getDate());
+  const retireDays=Math.round((retire-t0)/864e5);
+  const secs=ms/1000;
+  const nextK=(Math.floor(days/10000)+1)*10000;
+  const milestones=[
+    ["اليوم رقم "+nf(nextK)+" من عمرك",nf(nextK-days)+" يوم"],
+    ["مليار ثانية من عمرك",secs<1e9?nf((1e9-secs)/86400)+" يوم":"عديتها من "+nf((secs-1e9)/86400)+" يوم"],
+    ["مليون دقيقة",secs<6e7?nf((6e7-secs)/86400)+" يوم":"عديتها من "+nf((secs-6e7)/86400)+" يوم"],
+    ["التقاعد (٦٠ سنة)",retireDays>0?nf(retireDays)+" يوم":"عدى من "+nf(-retireDays)+" يوم"]
+  ];
+  return {y:y,m:m,d:d,days:days,weeks:Math.floor(days/7),hours:ms/36e5,mins:ms/6e4,beats:ms/6e4*75,breaths:ms/6e4*16,
+    sleepYears:(days*8/24)/365.25,moons:Math.floor(days/29.53),left:left,nextAge:nb.getFullYear()-dob.getFullYear(),
+    dow:DAYS[dob.getDay()],nbDow:DAYS[nb.getDay()],hijri:hijri(dob),milestones:milestones,secs:secs};
 }
-function show(r,name){
- $("out").classList.remove("hide");
- $("hero").textContent=(name?name+"، ":"")+"عمرك "+r.y+" سنة";
- $("hs").textContent="و "+r.m+" شهر و "+r.d+" يوم";
- const rows=[["عشت كام يوم",nf(r.days)+" يوم"],["كام أسبوع",nf(r.weeks)+" أسبوع"],["كام ساعة",nf(r.hours)+" ساعة"],["كام دقيقة",nf(r.mins)+" دقيقة"],["نبضات قلبك (تقريبًا)",nf(r.beats)],["أنفاسك (تقريبًا)",nf(r.breaths)],["نمت حوالي",r.sleepYears.toFixed(1).replace(".","٫")+" سنة"],["شفت القمر بدر",nf(r.moons)+" مرة"],["يومك الـ"+nf(r.nextK),"بعد "+nf(r.nextKLeft)+" يوم"],["مليار ثانية من عمرك",r.bilDays>0?"بعد "+nf(r.bilDays)+" يوم":"عدت من "+nf(-r.bilDays)+" يوم 🎉"],["التقاعد (٦٠ سنة)",r.retireDays>0?"بعد "+nf(r.retireDays)+" يوم":"عدى من "+nf(-r.retireDays)+" يوم"],["اتولدت يوم",r.dow],["فاضل على عيد ميلادك",r.left===0?"النهاردة! كل سنة وأنت طيب 🎉":nf(r.left)+" يوم (يوم "+r.nbDow+"، هتبقى "+r.nextAge+")"]];
- $("rows").innerHTML=rows.map(x=>'<div class="row"><span>'+x[0]+"</span><b>"+x[1]+"</b></div>").join("");
- window.__txt=(name?name+": ":"")+"عمري "+r.y+" سنة، عشت "+nf(r.days)+" يوم وقلبي نبض "+nf(r.beats)+" نبضة 😮 احسب عمرك: "+location.href.split("#")[0];
+
+function paintStatic(r,name){
+  $("hero").textContent=(name?name+"، ":"")+"عمرك "+r.y+" سنة";
+  $("hs").textContent="و "+r.m+" شهر و "+r.d+" يوم"+(r.hijri?" · اتولدت "+r.hijri:""); 
+  const rows=[
+    ["عشت كام يوم",nf(r.days)+" يوم"],
+    ["كام أسبوع",nf(r.weeks)+" أسبوع"],
+    ["كام ساعة",nf(r.hours)+" ساعة"],
+    ["كام دقيقة",nf(r.mins)+" دقيقة"],
+    ["نبضات قلبك (تقريبًا)",nf(r.beats)+" نبضة"],
+    ["أنفاسك (تقريبًا)",nf(r.breaths)+" نفس"],
+    ["نمت حوالي",r.sleepYears.toFixed(1).replace(".","٫")+" سنة"],
+    ["شفت القمر بدر",nf(r.moons)+" مرة"],
+    ["اتولدت يوم",r.dow],
+    ["فاضل على عيد ميلادك",r.left===0?"النهاردة! كل سنة وأنت طيب 🎉":nf(r.left)+" يوم (يوم "+r.nbDow+"، هتبقى "+r.nextAge+")"]
+  ];
+  $("rows").innerHTML=rows.map(x=>'<div class="row"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join("");
+  $("ms").innerHTML=r.milestones.map(x=>'<div class="ms"><span class="t">'+x[0]+'</span><span class="v">'+x[1]+'</span></div>').join("");
+  lastText=(name?name+": ":"")+"عمري "+r.y+" سنة، عشت "+nf(r.days)+" يوم وقلبي نبض "+nf(r.beats)+" نبضة 😮 احسب عمرك: "+location.origin+location.pathname;
 }
-function run(save){const v=$("dob").value;if(!v){$("msg").textContent="اختار تاريخ الميلاد الأول";$("out").classList.remove("hide");return}
- const r=calc(v,new Date());if(!r){$("msg").textContent="التاريخ ده في المستقبل!";return}
- const nm=$("nm").value.trim();$("msg").textContent="";show(r,nm);
- if(save){try{history.replaceState(null,"","#"+v+(nm?"|"+encodeURIComponent(nm):""))}catch(e){}try{localStorage.setItem("omrak",v)}catch(e){}}}
-$("go").onclick=()=>run(true);
-const cp=(t,m)=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$("msg").textContent=m,()=>$("msg").textContent="انسخ يدوي: "+t.slice(0,60))};
-$("copy").onclick=()=>cp(window.__txt||"","اتنسخت ✅");$("link").onclick=()=>cp(location.href,"اتنسخ اللينك ✅");
-(function(){const h=location.hash.slice(1);if(h){const [v,n]=h.split("|");if(/^\d{4}-\d{2}-\d{2}$/.test(v)){$("dob").value=v;if(n)try{$("nm").value=decodeURIComponent(n)}catch(e){}run(false);return}}
- try{const s=localStorage.getItem("omrak");if(s)$("dob").value=s}catch(e){}})();
+
+function tick(){
+  if(!cur)return;
+  const ms=Date.now()-cur.dob.getTime();
+  const s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),mi=Math.floor(s%3600/60),se=s%60;
+  $("lv-d").textContent=d.toLocaleString("ar-EG");
+  $("lv-h").textContent=h.toLocaleString("ar-EG");
+  $("lv-m").textContent=mi.toLocaleString("ar-EG");
+  $("lv-s").textContent=se.toLocaleString("ar-EG");
+}
+
+function start(dob,name){
+  cur={dob:dob,name:name};
+  $("out").classList.remove("hide");
+  paintStatic(compute(dob,new Date()),name);
+  tick();
+  clearInterval(timer);timer=setInterval(tick,1000);
+}
+
+function run(save){
+  const v=$("dob").value,msg=$("msg");
+  if(!v){msg.textContent="اختار تاريخ الميلاد الأول";return}
+  const dob=parseDob(v);
+  if(!dob){msg.textContent="التاريخ مش مظبوط";return}
+  const now=new Date();
+  if(dob>now){msg.textContent="التاريخ ده في المستقبل!";return}
+  if(dob.getFullYear()<1900){msg.textContent="اختار تاريخ بعد سنة ١٩٠٠";return}
+  msg.textContent="";
+  const nm=$("nm").value.trim();
+  start(dob,nm);
+  if(save){try{localStorage.setItem("omrak",v);localStorage.setItem("omrak_name",nm)}catch(e){}}
+  try{history.replaceState(null,"","#"+v+(nm?"|"+encodeURIComponent(nm):""))}catch(e){}
+  $("out").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* كارت صورة للمشاركة */
+function makeCard(){
+  if(!cur){return}
+  const r=compute(cur.dob,new Date()),W=1080,H=1350;
+  const c=document.createElement("canvas");c.width=W;c.height=H;
+  const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#241a52");g.addColorStop(.55,"#140d2e");g.addColorStop(1,"#0a0718");
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.direction="rtl";x.textAlign="center";
+  x.fillStyle="#ffd166";x.font="bold 54px Tahoma,Arial";x.fillText("🎂 عمرك بالتفصيل",W/2,130);
+  x.fillStyle="#a9a0d4";x.font="34px Tahoma,Arial";x.fillText(cur.name?cur.name:"",W/2,196);
+  x.fillStyle="#f4f1ff";x.font="bold 96px Tahoma,Arial";x.fillText(nf(r.y)+" سنة",W/2,320);
+  x.fillStyle="#a9a0d4";x.font="38px Tahoma,Arial";x.fillText("و "+nf(r.m)+" شهر و "+nf(r.d)+" يوم",W/2,390);
+  const lines=[
+    ["عشت",nf(r.days)+" يوم"],
+    ["قلبي نبض",nf(r.beats)+" نبضة"],
+    ["شفت القمر بدر",nf(r.moons)+" مرة"],
+    ["فاضل على عيد ميلادي",r.left===0?"النهاردة 🎉":nf(r.left)+" يوم"]
+  ];
+  let y0=520;
+  lines.forEach(function(l){
+    x.fillStyle="rgba(255,255,255,.07)";x.strokeStyle="rgba(255,255,255,.16)";x.lineWidth=2;
+    const rr=28;x.beginPath();x.moveTo(60+rr,y0);x.arcTo(60,y0,60,y0+rr,rr);x.arcTo(60,y0+140,W-60,y0+140,rr);x.arcTo(W-60,y0+140,W-60,y0,rr);x.arcTo(W-60,y0,60,y0,rr);x.closePath();x.fill();x.stroke();
+    x.fillStyle="#a9a0d4";x.font="34px Tahoma,Arial";x.fillText(l[0],W/2,y0+56);
+    x.fillStyle="#7ef0c0";x.font="bold 46px Tahoma,Arial";x.fillText(l[1],W/2,y0+116);
+    y0+=176;
+  });
+  x.fillStyle="#6f679c";x.font="30px Tahoma,Arial";x.fillText("احسب عمرك: mohamedelsayed16399-bit.github.io/omrak-ar",W/2,H-60);
+  return c;
+}
+function dlCard(){
+  const c=makeCard();if(!c)return;
+  try{const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="عمرك.png";a.click();$("msg").textContent="";}catch(e){}
+}
+function cp(t,m){if(!t)return;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){$("msg").textContent=m},function(){$("msg").textContent="انسخ يدوي: "+t.slice(0,50)})}else{$("msg").textContent="انسخ يدوي: "+t.slice(0,50)}}
+
+$("go").onclick=function(){run(true)};
+$("dob").addEventListener("change",function(){if($("dob").value)run(true)});
+$("cardimg").onclick=dlCard;
+$("copy").onclick=function(){cp(lastText,"اتنسخت ✅")};
+$("link").onclick=function(){cp(location.href,"اتنسخ اللينك ✅")};
+$("share").onclick=function(){
+  const c=makeCard();
+  if(c&&navigator.canShare){
+    c.toBlob(function(b){
+      const f=new File([b],"عمرك.png",{type:"image/png"});
+      if(navigator.canShare({files:[f]})){navigator.share({files:[f],text:lastText}).catch(function(){});return}
+      cp(location.origin+location.pathname,"اتنسخ لينك التطبيق ✅");
+    });
+  } else {cp(location.origin+location.pathname,"اتنسخ لينك التطبيق ✅")}
+};
+$("exp").onclick=function(){try{const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);d[k]=localStorage.getItem(k)}const b=new Blob([JSON.stringify(d)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="omrak-backup.json";a.click()}catch(e){$("msg").textContent="التصدير مش متاح هنا"}};
+$("imp").onchange=function(){const f=this.files[0];if(!f)return;const rd=new FileReader();rd.onload=function(){try{const d=JSON.parse(rd.result);Object.keys(d).forEach(function(k){localStorage.setItem(k,d[k])});restore()}catch(e){$("msg").textContent="ملف غير صالح"}};rd.readAsText(f)};
+$("reset").onclick=function(){if(!confirm("هتمسح تاريخ الميلاد المحفوظ؟"))return;try{localStorage.removeItem("omrak");localStorage.removeItem("omrak_name")}catch(e){};location.href=location.pathname};
+
+function restore(){
+  const h=location.hash.slice(1);
+  if(h){const p=h.split("|"),v=p[0];
+    if(/^\d{4}-\d{2}-\d{2}$/.test(v)){$("dob").value=v;if(p[1]){try{$("nm").value=decodeURIComponent(p[1])}catch(e){}}run(false);return}}
+  try{const s=localStorage.getItem("omrak");if(s){$("dob").value=s;$("nm").value=localStorage.getItem("omrak_name")||"";run(false)}}catch(e){}
+}
+restore();
+window.T={compute:compute,run:run};
 </script>
-<!-- muse-fix: localStorage export/import -->
-<div style="margin:12px;text-align:center">
- <button onclick="museExportLS()">تصدير البيانات</button>
- <label style="cursor:pointer">استيراد <input type="file" accept=".json" style="display:none" onchange="museImportLS(this)"></label>
-</div>
 <script>
-function museExportLS(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}var b=new Blob([JSON.stringify(d)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup.json';a.click();}
-function museToast(m){var t=document.getElementById('muse-toast');if(!t){t=document.createElement('div');t.id='muse-toast';t.setAttribute('role','alert');t.style.cssText='position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:99999;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:90vw;text-align:center';document.body.appendChild(t);}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},3000);}
-function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);Object.keys(d).forEach(function(k){localStorage.setItem(k,d[k]);});location.reload();}catch(e){museToast('ملف غير صالح');}};r.readAsText(f);}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(function(){})}
 </script>
-
-
-<script>
-if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function(){}); }
-</script>
-
-<!-- زر تثبيت التطبيق (PWA) -->
-<button id="pwa-install-btn" hidden>تثبيت التطبيق</button>
-<div id="pwa-install-help" hidden>
-  <p><strong>تثبيت يدوي:</strong></p>
-  <ul>
-    <li>أندرويد (Chrome): قائمة ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
-    <li>آيفون (Safari): زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</li>
-    <li>كمبيوتر (Chrome/Edge): أيقونة التثبيت في شريط العنوان ← «تثبيت».</li>
-  </ul>
-</div>
-<script src="./install.js" defer></script>
 </body></html>
