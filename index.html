@@ -109,7 +109,7 @@ function paintStatic(r,name){
     ["كام دقيقة",nf(r.mins)+" دقيقة"],
     ["نبضات قلبك (تقريبًا)",nf(r.beats)+" نبضة"],
     ["أنفاسك (تقريبًا)",nf(r.breaths)+" نفس"],
-    ["نمت حوالي",r.sleepYears.toFixed(1).replace(".","٫")+" سنة"],
+    ["نمت حوالي",(Math.round(r.sleepYears*10)/10).toLocaleString("ar-EG")+" سنة"],
     ["شفت القمر بدر",nf(r.moons)+" مرة"],
     ["اتولدت يوم",r.dow],
     ["فاضل على عيد ميلادك",r.left===0?"النهاردة! كل سنة وأنت طيب 🎉":nf(r.left)+" يوم (يوم "+r.nbDow+"، هتبقى "+r.nextAge+")"]
@@ -215,7 +215,7 @@ function restore(){
   try{const s=localStorage.getItem("omrak");if(s){$("dob").value=s;$("nm").value=localStorage.getItem("omrak_name")||"";run(false)}}catch(e){}
 }
 restore();
-window.T={compute:compute,run:run};
+window.T={compute:compute,run:run,card:makeCard};
 </script>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(function(){})}
