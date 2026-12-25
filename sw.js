@@ -1,5 +1,5 @@
 // service worker لعمرك بالتفصيل — تحديثات توصل للمستخدم على طول، والشغل أوفلاين لسه شغال
-const CACHE = 'omrak-ar-v8';
+const CACHE = 'omrak-ar-v9';
 const PREFIX = 'omrak-ar-';
 const CORE = ['./', './index.html', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './icon.svg', './install.js', './manifest.json'];
 function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE; }
@@ -32,6 +32,6 @@ self.addEventListener('fetch', (e) => {
       const cp = res.clone();
       caches.open(CACHE).then((c) => c.put(req, cp).catch(() => {}));
       return res;
-    })).catch(() => caches.match('./index.html'))
+    })).catch(() => new Response('offline', { status: 504, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }))
   );
 });
