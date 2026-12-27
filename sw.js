@@ -1,5 +1,5 @@
 // service worker لعمرك بالتفصيل — تحديثات توصل للمستخدم على طول، والشغل أوفلاين لسه شغال
-const CACHE = 'omrak-ar-v9';
+const CACHE = 'omrak-ar-v9-c47db594';
 const PREFIX = 'omrak-ar-';
 const CORE = ['./', './index.html', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './icon.svg', './install.js', './manifest.json'];
 function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE; }
